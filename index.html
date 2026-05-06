@@ -25,7 +25,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Apple SD Gothic 
 .bk:focus-visible{outline:2.5px solid var(--pri);outline-offset:2px}
 .btn-p{display:block;width:100%;padding:17px 0;border:none;border-radius:var(--r);background:var(--pri);color:#fff;font-size:16px;font-weight:600;text-align:center;cursor:pointer;margin-bottom:8px}
 .btn-p:active{background:var(--pri-d)}
-.btn-p:disabled{background:#C8D4E5;cursor:not-allowed}
 .btn-p:focus-visible,.btn-s:focus-visible{outline:3px solid var(--pri-d);outline-offset:2px}
 .btn-s{display:block;width:100%;padding:15px 0;border:1.5px solid var(--brd);border-radius:var(--r);background:#fff;color:#777;font-size:15px;font-weight:500;text-align:center;cursor:pointer;margin-bottom:8px}
 .btn-s:active{background:#F8F8F8}
@@ -52,8 +51,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Apple SD Gothic 
 .ci{font-size:13px;color:var(--txt2);margin-top:4px}
 .ci .wt{transition:color .2s}
 .cd.sel .wt{color:var(--pri)}
-.cd .vchk{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--grn);margin-top:6px}
-.cd .vchk svg{width:11px;height:11px}
 .dc{background:var(--pri);border-radius:16px;padding:16px 20px 20px;margin-top:10px}
 .dl{font-size:11px;color:rgba(255,255,255,.6);margin-bottom:12px;line-height:1.4}
 .dm{display:flex;align-items:center;gap:16px}
@@ -79,8 +76,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Apple SD Gothic 
 .iv{font-size:14px;font-weight:600;color:var(--txt)}
 .iv-l{font-size:17px;letter-spacing:.04em}
 .lm{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);font-size:11px;color:#bbb;white-space:nowrap}
-.empty-msg{padding:24px 18px;border-radius:14px;background:#FFF3F2;border:1.5px solid #FFD9D6;color:#A23A39;line-height:1.6;font-size:15px;margin-top:18px;text-align:left}
-.empty-msg strong{display:block;margin-bottom:8px;font-size:16px}
 @media(max-width:390px){.phone{width:100%;height:100vh;height:100dvh;border-radius:0;border:none}}
 </style>
 </head>
@@ -93,81 +88,81 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Apple SD Gothic 
 
 <!-- ── s-load ── -->
 <div class="scr on" id="s-load" aria-hidden="false">
-  <div class="sb" aria-hidden="true"><span>9:41</span><span>5G</span></div>
-  <div class="hd"><h1 tabindex="-1" data-focus>현재 위치 확인 중</h1></div>
-  <div class="bd bd-c" style="justify-content:center">
-    <div class="gps" aria-hidden="true"><div class="gps-o"></div><div class="gps-i"></div><div class="gps-d"></div></div>
-    <p style="font-size:18px;font-weight:600;color:var(--txt);text-align:center" role="status" aria-live="polite" aria-atomic="true" id="load-msg">위치를 찾고 있습니다</p>
-    <p style="font-size:14px;color:var(--txt2);text-align:center;margin-top:6px" id="load-sub">잠시만 기다려 주세요</p>
-    <div class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-    <p class="lm" id="lm" aria-hidden="true"></p>
-    <div class="sp"></div>
-    <p style="font-size:12px;color:#ccc;padding-bottom:20px">접근성 모드</p>
-  </div>
+  <div class="sb" aria-hidden="true"><span>9:41</span><span>5G</span></div>
+  <div class="hd"><h1 tabindex="-1" data-focus>현재 위치 확인 중</h1></div>
+  <div class="bd bd-c" style="justify-content:center">
+    <div class="gps" aria-hidden="true"><div class="gps-o"></div><div class="gps-i"></div><div class="gps-d"></div></div>
+    <p style="font-size:18px;font-weight:600;color:var(--txt);text-align:center" role="status" aria-live="polite" aria-atomic="true" id="load-msg">위치를 찾고 있습니다</p>
+    <p style="font-size:14px;color:var(--txt2);text-align:center;margin-top:6px">잠시만 기다려 주세요</p>
+    <div class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    <p class="lm" id="lm" aria-hidden="true"></p>
+    <div class="sp"></div>
+    <p style="font-size:12px;color:#ccc;padding-bottom:20px">접근성 모드</p>
+  </div>
 </div>
 
 <!-- ── s-rec ── -->
 <div class="scr" id="s-rec" aria-hidden="true" inert>
-  <div class="sb" aria-hidden="true"><span>9:41</span><span>5G</span></div>
-  <div style="padding:12px 22px 0">
-    <h1 class="pt" tabindex="-1" data-focus>어디서 탈까요?</h1>
-    <p class="ps" id="rec-sub" role="status" aria-live="polite" aria-atomic="true">정차 가능한 승차 위치를 찾고 있습니다</p>
-  </div>
-  <div class="bd">
-    <div class="cl" id="pl" role="radiogroup" aria-label="추천 승차 위치 목록"></div>
-    <div class="sp"></div>
-    <div class="ba">
-      <button class="btn-p" id="b-sel">이 위치 선택하기</button>
-    </div>
-  </div>
+  <div class="sb" aria-hidden="true"><span>9:41</span><span>5G</span></div>
+  <div style="padding:12px 22px 0">
+    <h1 class="pt" tabindex="-1" data-focus>어디서 탈까요?</h1>
+    <p class="ps" id="rec-sub" role="status" aria-live="polite" aria-atomic="true">정차 가능한 승차 위치를 찾고 있습니다</p>
+  </div>
+  <div class="bd">
+    <div class="cl" id="pl" role="radiogroup" aria-label="추천 승차 위치 목록"></div>
+    <div class="sp"></div>
+    <div class="ba">
+      <button class="btn-p" id="b-sel">이 위치 선택하기</button>
+    </div>
+  </div>
 </div>
 
 <!-- ── s-dir ── -->
 <div class="scr" id="s-dir" aria-hidden="true" inert>
-  <div class="sb" aria-hidden="true"><span>9:41</span><span>5G</span></div>
-  <div class="hd">
-    <button class="bk" id="b-db" aria-label="안내를 종료하고 추천 장소 화면으로 돌아가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-    <h1 id="dht" tabindex="-1" data-focus>승차 위치로 이동</h1>
-  </div>
-  <div class="bd">
-    <div class="dc" role="region" aria-label="길안내 정보">
-      <p class="dl" id="dlc">목적지 준비 중</p>
-      <div class="dm">
-        <svg viewBox="0 0 52 52" fill="none" aria-hidden="true"><path d="M26 44V14" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M12 24l14-14 14 14" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div>
-          <p class="dd" id="dds" aria-label="남은 거리 0미터">0m</p>
-          <p class="dr" id="ddr" aria-hidden="true">승차 위치 방향</p>
-        </div>
-      </div>
-      <p class="dir-status" id="d-status" role="status" aria-live="polite" aria-atomic="true">경로 준비 중</p>
-    </div>
-    <div class="mm" aria-hidden="true">
-      <div class="rd rh" style="top:50%"></div><div class="rd rv" style="left:44%"></div>
-      <svg width="3" height="24" viewBox="0 0 3 24" style="position:absolute;top:10%;left:44%;transform:translateX(-50%);z-index:2"><line x1="1.5" y1="0" x2="1.5" y2="24" stroke="#3182F6" stroke-width="2.5" stroke-dasharray="3 2.5"/></svg>
-      <div style="position:absolute;top:8%;left:44%;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;background:#3182F6;border:2px solid #fff;z-index:3"></div>
-      <svg style="position:absolute;top:68%;left:44%;transform:translate(-50%,-50%);z-index:3" width="10" height="12" viewBox="0 0 10 12"><path d="M5 0C2.2 0 0 2.2 0 5c0 3.8 5 7 5 7s5-3.2 5-7c0-2.8-2.2-5-5-5z" fill="#E24B4A"/><circle cx="5" cy="4.5" r="2" fill="#fff"/></svg>
-    </div>
-    <div class="vs" id="vib-row" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="#34C759" stroke-width="2"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M7 10h6"/></svg><span id="vib-txt">방향 맞음 — 짧은 진동</span></div>
-    <div class="sp"></div>
-    <div class="ba"><button class="btn-s" id="b-end">안내 종료</button></div>
-  </div>
+  <div class="sb" aria-hidden="true"><span>9:41</span><span>5G</span></div>
+  <div class="hd">
+    <button class="bk" id="b-db" aria-label="안내를 종료하고 추천 장소 화면으로 돌아가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <h1 id="dht" tabindex="-1" data-focus>승차 위치로 이동</h1>
+  </div>
+  <div class="bd">
+    <div class="dc" role="region" aria-label="길안내 정보">
+      <p class="dl" id="dlc">목적지 준비 중</p>
+      <div class="dm">
+        <svg viewBox="0 0 52 52" fill="none" aria-hidden="true"><path d="M26 44V14" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M12 24l14-14 14 14" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <p class="dd" id="dds" aria-label="남은 거리 0미터">0m</p>
+          <p class="dr" id="ddr" aria-hidden="true">승차 위치 방향</p>
+        </div>
+      </div>
+      <p class="dir-status" id="d-status" role="status" aria-live="polite" aria-atomic="true">경로 준비 중</p>
+    </div>
+    <div class="mm" aria-hidden="true">
+      <div class="rd rh" style="top:50%"></div><div class="rd rv" style="left:44%"></div>
+      <svg width="3" height="24" viewBox="0 0 3 24" style="position:absolute;top:10%;left:44%;transform:translateX(-50%);z-index:2"><line x1="1.5" y1="0" x2="1.5" y2="24" stroke="#3182F6" stroke-width="2.5" stroke-dasharray="3 2.5"/></svg>
+      <div style="position:absolute;top:8%;left:44%;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;background:#3182F6;border:2px solid #fff;z-index:3"></div>
+      <svg style="position:absolute;top:68%;left:44%;transform:translate(-50%,-50%);z-index:3" width="10" height="12" viewBox="0 0 10 12"><path d="M5 0C2.2 0 0 2.2 0 5c0 3.8 5 7 5 7s5-3.2 5-7c0-2.8-2.2-5-5-5z" fill="#E24B4A"/><circle cx="5" cy="4.5" r="2" fill="#fff"/></svg>
+    </div>
+    <div class="vs" id="vib-row" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="#34C759" stroke-width="2"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M7 10h6"/></svg><span id="vib-txt">방향 맞음 — 짧은 진동</span></div>
+    <div class="sp"></div>
+    <div class="ba"><button class="btn-s" id="b-end">안내 종료</button></div>
+  </div>
 </div>
 
 <!-- ── s-arr ── -->
 <div class="scr" id="s-arr" aria-hidden="true" inert>
-  <div class="sb" aria-hidden="true"><span>9:41</span><span>5G</span></div>
-  <div style="padding:10px 22px 0">
-    <p class="al" aria-hidden="true">승차 위치 도착</p>
-    <h1 class="pt" tabindex="-1" data-focus style="font-size:22px;margin-top:2px">택시 승차 위치에 도착했습니다</h1>
-    <p class="ps" id="a-name">승차 위치</p>
-  </div>
-  <div class="bd bd-c">
-    <div class="ai" aria-hidden="true"><svg viewBox="0 0 80 110" fill="none"><path d="M40 6l5 5-5 5-5-5z" fill="#3182F6" opacity=".2"/><path d="M40 0l7 7-7 7-7-7z" fill="#3182F6" opacity=".4"/><rect x="16" y="22" width="48" height="78" rx="14" fill="#E8E8E8" stroke="#C0C0C0" stroke-width="1.5"/><rect x="20" y="28" width="40" height="66" rx="10" fill="#3182F6"/><rect x="24" y="32" width="32" height="24" rx="5" fill="#7AB3FA"/><rect x="24" y="72" width="32" height="18" rx="5" fill="#7AB3FA"/><rect x="30" y="60" width="20" height="8" rx="3" fill="#FFD60A"/><circle cx="28" cy="36" r="2" fill="#B5D4F4"/><circle cx="52" cy="36" r="2" fill="#B5D4F4"/><rect x="12" y="40" width="5" height="14" rx="2.5" fill="#C0C0C0"/><rect x="63" y="40" width="5" height="14" rx="2.5" fill="#C0C0C0"/><rect x="12" y="72" width="5" height="14" rx="2.5" fill="#C0C0C0"/><rect x="63" y="72" width="5" height="14" rx="2.5" fill="#C0C0C0"/></svg></div>
-    <div class="ab" role="region" aria-label="택시 도착 안내"><p>이 위치에서 택시를 기다려 주세요</p><p>택시는 약 <strong>3분</strong> 후 도착합니다</p></div>
-    <div class="it"><div class="ir"><span class="il">차량번호</span><span class="iv iv-l" aria-label="차량번호 32바 7749">32바 7749</span></div><div class="ir" style="border:none"><span class="il">차종</span><span class="iv">흰색 쏘나타</span></div></div>
-    <div class="sp"></div>
-    <div class="ba"><button class="btn-p">기사에게 위치 알리기</button></div>
-  </div>
+  <div class="sb" aria-hidden="true"><span>9:41</span><span>5G</span></div>
+  <div style="padding:10px 22px 0">
+    <p class="al" aria-hidden="true">승차 위치 도착</p>
+    <h1 class="pt" tabindex="-1" data-focus style="font-size:22px;margin-top:2px">택시 승차 위치에 도착했습니다</h1>
+    <p class="ps" id="a-name">승차 위치</p>
+  </div>
+  <div class="bd bd-c">
+    <div class="ai" aria-hidden="true"><svg viewBox="0 0 80 110" fill="none"><path d="M40 6l5 5-5 5-5-5z" fill="#3182F6" opacity=".2"/><path d="M40 0l7 7-7 7-7-7z" fill="#3182F6" opacity=".4"/><rect x="16" y="22" width="48" height="78" rx="14" fill="#E8E8E8" stroke="#C0C0C0" stroke-width="1.5"/><rect x="20" y="28" width="40" height="66" rx="10" fill="#3182F6"/><rect x="24" y="32" width="32" height="24" rx="5" fill="#7AB3FA"/><rect x="24" y="72" width="32" height="18" rx="5" fill="#7AB3FA"/><rect x="30" y="60" width="20" height="8" rx="3" fill="#FFD60A"/><circle cx="28" cy="36" r="2" fill="#B5D4F4"/><circle cx="52" cy="36" r="2" fill="#B5D4F4"/><rect x="12" y="40" width="5" height="14" rx="2.5" fill="#C0C0C0"/><rect x="63" y="40" width="5" height="14" rx="2.5" fill="#C0C0C0"/><rect x="12" y="72" width="5" height="14" rx="2.5" fill="#C0C0C0"/><rect x="63" y="72" width="5" height="14" rx="2.5" fill="#C0C0C0"/></svg></div>
+    <div class="ab" role="region" aria-label="택시 도착 안내"><p>이 위치에서 택시를 기다려 주세요</p><p>택시는 약 <strong>3분</strong> 후 도착합니다</p></div>
+    <div class="it"><div class="ir"><span class="il">차량번호</span><span class="iv iv-l" aria-label="차량번호 32바 7749">32바 7749</span></div><div class="ir" style="border:none"><span class="il">차종</span><span class="iv">흰색 쏘나타</span></div></div>
+    <div class="sp"></div>
+    <div class="ba"><button class="btn-p">기사에게 위치 알리기</button></div>
+  </div>
 </div>
 
 </div>
@@ -179,9 +174,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Apple SD Gothic 
 var KEY='93fb3b70693c7f3aba7c97dd76479fd7';
 var TMAP_KEY='ewuHf80duw1GifgLJa0T493eeglXMUyz2eCDDbfo';
 
-// ─────────────────────────────────────
 // State
-// ─────────────────────────────────────
 var loc=null, places=[], si=0, kok=false, done=false;
 var target=null;
 var routePoints=[];
@@ -195,14 +188,9 @@ var lastStatusText='';
 var lastStatusTime=0;
 var STATUS_MIN_INTERVAL=4500;
 
-// 거리 버킷
+// 거리 버킷 (가까워질 때만 1회씩 안내)
 var minBucketReached=null;
 var arrivalAnnounced=false;
-
-// 사전 검증 추적
-var triedKeys={};
-var validatedAll=[];
-var currentRadius=500;
 
 function $(s){return document.querySelector(s)}
 function $$(s){return document.querySelectorAll(s)}
@@ -211,876 +199,651 @@ function $$(s){return document.querySelectorAll(s)}
 // 화면 전환
 // ─────────────────────────────────────
 function go(id){
-  $$('.scr').forEach(function(s){
-    s.classList.remove('on');
-    s.setAttribute('aria-hidden','true');
-    try{s.setAttribute('inert','')}catch(e){}
-  });
-  var t=$('#s-'+id);
-  if(!t) return;
-  t.classList.add('on');
-  t.setAttribute('aria-hidden','false');
-  t.removeAttribute('inert');
-  setTimeout(function(){
-    var h=t.querySelector('[data-focus]');
-    if(h){ try{h.focus({preventScroll:true})}catch(e){try{h.focus()}catch(e2){}} }
-  },280);
-  if(id==='dir') iDir();
+  $$('.scr').forEach(function(s){
+    s.classList.remove('on');
+    s.setAttribute('aria-hidden','true');
+    try{s.setAttribute('inert','')}catch(e){}
+  });
+  var t=$('#s-'+id);
+  if(!t) return;
+  t.classList.add('on');
+  t.setAttribute('aria-hidden','false');
+  t.removeAttribute('inert');
+  setTimeout(function(){
+    var h=t.querySelector('[data-focus]');
+    if(h){ try{h.focus({preventScroll:true})}catch(e){try{h.focus()}catch(e2){}} }
+  },280);
+  if(id==='dir') iDir();
 }
 
 // ─────────────────────────────────────
-// 거리 / 진동 / 헬퍼
+// 거리 / 진동
 // ─────────────────────────────────────
 function gd(a,b,c,d){
-  var R=6371e3,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180;
-  var z=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;
-  return Math.round(R*2*Math.atan2(Math.sqrt(z),Math.sqrt(1-z)));
+  var R=6371e3,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180;
+  var z=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;
+  return Math.round(R*2*Math.atan2(Math.sqrt(z),Math.sqrt(1-z)));
 }
 function vibrateSafe(p){if(navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
 function stopWatch(){if(watchId!==null){try{navigator.geolocation.clearWatch(watchId)}catch(e){}watchId=null}}
 function clearRouteErrorTimer(){if(routeErrorTimer){clearTimeout(routeErrorTimer);routeErrorTimer=null}}
 
+// ─────────────────────────────────────
+// 스크린리더 안내
+// ─────────────────────────────────────
 function setStatus(text){
-  var now=Date.now();
-  if(text===lastStatusText) return;
-  if(now-lastStatusTime<STATUS_MIN_INTERVAL) return;
-  var el=$('#d-status');
-  if(el) el.textContent=text;
-  lastStatusText=text;
-  lastStatusTime=now;
+  var now=Date.now();
+  if(text===lastStatusText) return;
+  if(now-lastStatusTime<STATUS_MIN_INTERVAL) return;
+  var el=$('#d-status');
+  if(el) el.textContent=text;
+  lastStatusText=text;
+  lastStatusTime=now;
 }
 function setStatusForce(text){
-  var el=$('#d-status');
-  if(el) el.textContent=text;
-  lastStatusText=text;
-  lastStatusTime=Date.now();
+  var el=$('#d-status');
+  if(el) el.textContent=text;
+  lastStatusText=text;
+  lastStatusTime=Date.now();
 }
 function setAlert(text){
-  var el=$('#sr-alert');
-  if(!el) return;
-  el.textContent='';
-  setTimeout(function(){el.textContent=text},60);
+  var el=$('#sr-alert');
+  if(!el) return;
+  el.textContent='';
+  setTimeout(function(){el.textContent=text},60);
 }
 function setVib(text,isWarn){
-  var row=$('#vib-row'),txt=$('#vib-txt');
-  if(txt) txt.textContent=text;
-  if(row) isWarn?row.classList.add('warn'):row.classList.remove('warn');
+  var row=$('#vib-row'),txt=$('#vib-txt');
+  if(txt) txt.textContent=text;
+  if(row) isWarn?row.classList.add('warn'):row.classList.remove('warn');
 }
 function throttledVib(p){
-  var now=Date.now();
-  if(now-lastVibTime<3000) return;
-  lastVibTime=now;
-  vibrateSafe(p);
+  var now=Date.now();
+  if(now-lastVibTime<3000) return;
+  lastVibTime=now;
+  vibrateSafe(p);
 }
 function escHtml(s){
-  return String(s).replace(/[&<>"']/g,function(c){
-    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-  });
-}
-function updateLoadMsg(text,sub){
-  var el=$('#load-msg'); if(el) el.textContent=text;
-  if(sub!==undefined){var s=$('#load-sub'); if(s) s.textContent=sub}
+  return String(s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
 }
 
 // ─────────────────────────────────────
 // GPS / Kakao SDK 로드
 // ─────────────────────────────────────
 function iGPS(){
-  $('#lm').textContent='GPS 신호 수신 중';
-  updateLoadMsg('위치를 찾고 있습니다','잠시만 기다려 주세요');
-  if(!navigator.geolocation){loc={lat:37.5665,lng:126.978};oLoc();return}
-  navigator.geolocation.getCurrentPosition(function(p){
-    loc={lat:p.coords.latitude,lng:p.coords.longitude};
-    $('#lm').textContent='위치 확인 완료';
-    updateLoadMsg('주변 승차 위치를 찾고 있습니다','후보를 수집하고 있어요');
-    oLoc();
-  },function(){
-    $('#lm').textContent='기본 위치 사용';
-    loc={lat:37.5665,lng:126.978};
-    oLoc();
-  },{timeout:8000,enableHighAccuracy:true,maximumAge:0});
-  setTimeout(function(){if(!loc){loc={lat:37.5665,lng:126.978};oLoc()}},9000);
+  $('#lm').textContent='GPS 신호 수신 중';
+  $('#load-msg').textContent='위치를 찾고 있습니다';
+  if(!navigator.geolocation){loc={lat:37.5665,lng:126.978};oLoc();return}
+  navigator.geolocation.getCurrentPosition(function(p){
+    loc={lat:p.coords.latitude,lng:p.coords.longitude};
+    $('#lm').textContent='위치 확인 완료';
+    $('#load-msg').textContent='주변 승차 위치를 찾고 있습니다';
+    oLoc();
+  },function(){
+    $('#lm').textContent='기본 위치 사용';
+    loc={lat:37.5665,lng:126.978};
+    oLoc();
+  },{timeout:8000,enableHighAccuracy:true,maximumAge:0});
+  setTimeout(function(){if(!loc){loc={lat:37.5665,lng:126.978};oLoc()}},9000);
 }
 
 function lK(){
-  if(window.kakao && window.kakao.maps){
-    window.kakao.maps.load(function(){kok=true;if(loc&&!done)sP()});
-    return;
-  }
-  var s=document.createElement('script');
-  s.src='https://dapi.kakao.com/v2/maps/sdk.js?appkey='+KEY+'&libraries=services&autoload=false';
-  s.onload=function(){
-    if(window.kakao&&window.kakao.maps){
-      window.kakao.maps.load(function(){kok=true;if(loc&&!done)sP()});
-    }
-  };
-  s.onerror=function(){if(!done)showNoRoutesError(true)};
-  document.head.appendChild(s);
+  var s=document.createElement('script');
+  s.src='https://dapi.kakao.com/v2/maps/sdk.js?appkey='+KEY+'&libraries=services&autoload=false';
+  s.onload=function(){
+    if(window.kakao&&window.kakao.maps){
+      window.kakao.maps.load(function(){kok=true;if(loc&&!done)sP()});
+    }
+  };
+  s.onerror=function(){if(loc&&!done)fb()};
+  document.head.appendChild(s);
 }
 
 function oLoc(){
-  if(kok&&!done){sP();return}
-  var w=setInterval(function(){if(kok){clearInterval(w);if(!done)sP()}},300);
-  setTimeout(function(){clearInterval(w);if(!done && !kok)showNoRoutesError(true)},10000);
+  if(kok&&!done){sP();return}
+  var w=setInterval(function(){if(kok){clearInterval(w);if(!done)sP()}},300);
+  setTimeout(function(){clearInterval(w);if(!done)fb()},7000);
 }
 
 // ─────────────────────────────────────
-// 키워드 / 점수화 패턴
+// 추천 위치 검색 (점수화)
 // ─────────────────────────────────────
 var KW_GROUPS=[
-  {kw:'택시승강장',  base:100, type:'taxi'},
-  {kw:'택시 정류장', base:95,  type:'taxi'},
-  {kw:'지하철역 출구', base:82, type:'subway'},
-  {kw:'버스정류장',  base:68,  type:'bus'},
-  {kw:'편의점',      base:55,  type:'cvs'},
-  {kw:'CU',          base:55,  type:'cvs'},
-  {kw:'GS25',        base:55,  type:'cvs'},
-  {kw:'세븐일레븐',  base:55,  type:'cvs'},
-  {kw:'스타벅스',    base:55,  type:'cafe'},
-  {kw:'카페',        base:42,  type:'cafe'},
-  {kw:'은행',        base:50,  type:'bank'},
-  {kw:'병원',        base:48,  type:'medical'},
-  {kw:'약국',        base:42,  type:'medical'},
-  {kw:'호텔',        base:55,  type:'large'},
-  {kw:'백화점',      base:62,  type:'large'},
-  {kw:'주민센터',    base:55,  type:'public'}
+  {kw:'택시승강장',  base:100, type:'taxi'},
+  {kw:'택시 정류장', base:95,  type:'taxi'},
+  {kw:'지하철역 출구', base:82, type:'subway'},
+  {kw:'버스정류장',  base:68,  type:'bus'},
+  {kw:'편의점',      base:55,  type:'cvs'},
+  {kw:'CU',          base:55,  type:'cvs'},
+  {kw:'GS25',        base:55,  type:'cvs'},
+  {kw:'세븐일레븐',  base:55,  type:'cvs'},
+  {kw:'스타벅스',    base:55,  type:'cafe'},
+  {kw:'카페',        base:42,  type:'cafe'},
+  {kw:'은행',        base:50,  type:'bank'},
+  {kw:'병원',        base:48,  type:'medical'},
+  {kw:'약국',        base:42,  type:'medical'},
+  {kw:'호텔',        base:55,  type:'large'},
+  {kw:'백화점',      base:62,  type:'large'},
+  {kw:'주민센터',    base:55,  type:'public'}
 ];
 
 var GOOD_PATTERNS=[
-  {re:/대로/,            bonus:18},
-  {re:/사거리|교차로/,   bonus:15},
-  {re:/\d+번\s*출구|출구/, bonus:14},
-  {re:/역(\s|$|\d)/,     bonus:8},
-  {re:/정류장/,          bonus:8}
+  {re:/대로/,            bonus:18},
+  {re:/사거리|교차로/,   bonus:15},
+  {re:/\d+번\s*출구|출구/, bonus:14},
+  {re:/역(\s|$|\d)/,     bonus:8},
+  {re:/정류장/,          bonus:8}
 ];
 
 var BAD_PATTERNS=[
-  {re:/지하상가|지하층/, penalty:60},
-  {re:/지하/,             penalty:30},
-  {re:/\bB\d/i,           penalty:50},
-  {re:/\d+층|\d+호\b|호실|사무실/, penalty:45},
-  {re:/내부|안쪽/,        penalty:30},
-  {re:/공원\s*(?!입구|정문)/, penalty:25},
-  {re:/산책로|등산로/,    penalty:30},
-  {re:/아파트\s*\d+동|\b\d+동\s*\d+호/, penalty:50},
-  {re:/골목/,             penalty:25}
+  {re:/지하상가|지하층/, penalty:60},
+  {re:/지하/,             penalty:30},
+  {re:/\bB\d/i,           penalty:50},
+  {re:/\d+층|\d+호\b|호실|사무실/, penalty:45},
+  {re:/내부|안쪽/,        penalty:30},
+  {re:/공원\s*(?!입구|정문)/, penalty:25},
+  {re:/산책로|등산로/,    penalty:30},
+  {re:/아파트\s*\d+동|\b\d+동\s*\d+호/, penalty:50},
+  {re:/골목/,             penalty:25}
 ];
 
-// ─────────────────────────────────────
-// Kakao Places 검색
-// ─────────────────────────────────────
 function searchOneKeyword(ps, g, radius, callback){
-  var pos=new kakao.maps.LatLng(loc.lat,loc.lng);
-  ps.keywordSearch(g.kw,function(data,st){
-    var out=[];
-    if(st===kakao.maps.services.Status.OK){
-      data.forEach(function(d){
-        var dist=parseInt(d.distance)||gd(loc.lat,loc.lng,+d.y,+d.x);
-        if(dist<=radius){
-          out.push({
-            id:d.id, name:d.place_name||'',
-            roadAddr:d.road_address_name||'',
-            jibunAddr:d.address_name||'',
-            categoryName:d.category_name||'',
-            lat:+d.y, lng:+d.x, dist:dist,
-            base:g.base, type:g.type
-          });
-        }
-      });
-    }
-    callback(out);
-  },{location:pos,radius:radius,sort:kakao.maps.services.SortBy.DISTANCE,size:10});
-}
-
-function searchKakaoAtRadius(radius, callback){
-  var ps=new kakao.maps.services.Places();
-  var collected=[];
-  var pending=KW_GROUPS.length;
-  if(pending===0){callback([]);return}
-  KW_GROUPS.forEach(function(g){
-    searchOneKeyword(ps,g,radius,function(results){
-      collected=collected.concat(results);
-      pending--;
-      if(pending===0) callback(dedupe(collected));
-    });
-  });
+  var pos=new kakao.maps.LatLng(loc.lat,loc.lng);
+  ps.keywordSearch(g.kw,function(data,st){
+    var out=[];
+    if(st===kakao.maps.services.Status.OK){
+      data.forEach(function(d){
+        var dist=parseInt(d.distance)||gd(loc.lat,loc.lng,+d.y,+d.x);
+        if(dist<=radius){
+          out.push({
+            id:d.id, name:d.place_name||'',
+            roadAddr:d.road_address_name||'',
+            jibunAddr:d.address_name||'',
+            categoryName:d.category_name||'',
+            lat:+d.y, lng:+d.x, dist:dist,
+            base:g.base, type:g.type
+          });
+        }
+      });
+    }
+    callback(out);
+  },{location:pos,radius:radius,sort:kakao.maps.services.SortBy.DISTANCE,size:10});
 }
 
 function dedupe(list){
-  var seen={};
-  var out=[];
-  list.forEach(function(c){
-    var key=c.id?('id:'+c.id):
-      (c.lat.toFixed(4)+','+c.lng.toFixed(4)+'|'+(c.name||'').replace(/\s/g,''));
-    if(!seen[key]){seen[key]=true;out.push(c)}
-    else{
-      for(var i=0;i<out.length;i++){
-        var ek=out[i].id?('id:'+out[i].id):
-          (out[i].lat.toFixed(4)+','+out[i].lng.toFixed(4)+'|'+(out[i].name||'').replace(/\s/g,''));
-        if(ek===key && c.base>out[i].base){out[i]=c;break}
-      }
-    }
-  });
-  return out;
+  var seen={};
+  var out=[];
+  list.forEach(function(c){
+    var key=c.id?('id:'+c.id):
+      (c.lat.toFixed(4)+','+c.lng.toFixed(4)+'|'+(c.name||'').replace(/\s/g,''));
+    if(!seen[key]){seen[key]=true;out.push(c)}
+    else{
+      for(var i=0;i<out.length;i++){
+        var ek=out[i].id?('id:'+out[i].id):
+          (out[i].lat.toFixed(4)+','+out[i].lng.toFixed(4)+'|'+(out[i].name||'').replace(/\s/g,''));
+        if(ek===key && c.base>out[i].base){out[i]=c;break}
+      }
+    }
+  });
+  return out;
 }
 
-function candidateKey(c){
-  return c.id ? 'id:'+c.id : (c.lat.toFixed(5)+','+c.lng.toFixed(5));
-}
-
-// ─────────────────────────────────────
-// 후보 점수 계산
-// ─────────────────────────────────────
 function scoreCandidate(c){
-  var score=c.base;
-  var d=c.dist;
-  if(d<20)        score-=35;
-  else if(d<50)   score+=4;
-  else if(d<=180) score+=22;
-  else if(d<=350) score+=14;
-  else if(d<=500) score-=(d-350)/14;
-  else            score-=30;
+  var score=c.base;
+  var d=c.dist;
+  if(d<20)        score-=35;
+  else if(d<50)   score+=4;
+  else if(d<=180) score+=22;
+  else if(d<=350) score+=14;
+  else if(d<=500) score-=(d-350)/14;
+  else            score-=30;
 
-  if(c.roadAddr)      score+=18;
-  else if(c.jibunAddr)score+=4;
-  else                score-=18;
+  if(c.roadAddr)      score+=18;
+  else if(c.jibunAddr)score+=4;
+  else                score-=18;
 
-  if(!c.name||c.name.length<2) score-=20;
+  if(!c.name||c.name.length<2) score-=20;
 
-  var combined=(c.name||'')+' '+(c.roadAddr||'')+' '+(c.jibunAddr||'')+' '+(c.categoryName||'');
-  GOOD_PATTERNS.forEach(function(g){if(g.re.test(combined))score+=g.bonus});
-  BAD_PATTERNS.forEach(function(b){if(b.re.test(combined))score-=b.penalty});
+  var combined=(c.name||'')+' '+(c.roadAddr||'')+' '+(c.jibunAddr||'')+' '+(c.categoryName||'');
+  GOOD_PATTERNS.forEach(function(g){if(g.re.test(combined))score+=g.bonus});
+  BAD_PATTERNS.forEach(function(b){if(b.re.test(combined))score-=b.penalty});
 
-  c.score=Math.round(score);
-  c.reason=buildReason(c,combined);
-  return c;
+  c.score=Math.round(score);
+  c.reason=buildReason(c,combined);
+  return c;
 }
 
 function buildReason(c,combined){
-  var t=c.type;
-  if(t==='taxi')   return '택시 승강장이라 차량이 정차하기 좋고 위치 설명도 명확합니다.';
-  if(t==='subway'){
-    if(/\d+번\s*출구/.test(c.name)) return '지하철역 출구 번호가 명확해 기사님에게 설명하기 쉽습니다.';
-    return '지하철역 출구 근처라 위치 설명이 쉽고 도로변에 있습니다.';
-  }
-  if(t==='bus')    return '버스정류장이라 도로변에 있어 택시가 정차하기 좋습니다.';
-  if(t==='cvs')    return '편의점 앞이라 사용자가 찾기 쉽고 기사님도 알아보기 쉽습니다.';
-  if(t==='cafe'){
-    if(/스타벅스/.test(c.name)) return '잘 알려진 카페 앞이라 위치 설명이 매우 쉽습니다.';
-    return '카페 앞이라 위치를 설명하기 쉽고 잠시 기다리기 편합니다.';
-  }
-  if(t==='bank')    return '은행 앞이라 도로변에 있고 기사님이 바로 알아볼 수 있습니다.';
-  if(t==='medical') return '병원, 약국 앞이라 잘 알려진 위치이고 도로변에 있습니다.';
-  if(t==='large')   return '큰 건물 앞이라 위치 설명이 명확하고 차량 접근이 좋습니다.';
-  if(t==='public')  return '공공기관 앞이라 도로변 정차가 가능하고 설명이 쉽습니다.';
-  if(/대로|사거리|교차로/.test(combined)) return '큰길과 가까운 위치라 택시가 정차하기 좋습니다.';
-  if(c.dist<100 && c.roadAddr) return '현재 위치에서 가깝고 도로명 주소가 명확합니다.';
-  if(c.roadAddr) return '도로명 주소가 명확해 기사님에게 설명하기 쉽습니다.';
-  return '걸어서 이동 가능한 위치이며 인근에 정차할 수 있습니다.';
+  var t=c.type;
+  if(t==='taxi')   return '택시 승강장이라 차량이 정차하기 좋고 위치 설명도 명확합니다.';
+  if(t==='subway'){
+    if(/\d+번\s*출구/.test(c.name)) return '지하철역 출구 번호가 명확해 기사님에게 설명하기 쉽습니다.';
+    return '지하철역 출구 근처라 위치 설명이 쉽고 도로변에 있습니다.';
+  }
+  if(t==='bus')    return '버스정류장이라 도로변에 있어 택시가 정차하기 좋습니다.';
+  if(t==='cvs')    return '편의점 앞이라 사용자가 찾기 쉽고 기사님도 알아보기 쉽습니다.';
+  if(t==='cafe'){
+    if(/스타벅스/.test(c.name)) return '잘 알려진 카페 앞이라 위치 설명이 매우 쉽습니다.';
+    return '카페 앞이라 위치를 설명하기 쉽고 잠시 기다리기 편합니다.';
+  }
+  if(t==='bank')    return '은행 앞이라 도로변에 있고 기사님이 바로 알아볼 수 있습니다.';
+  if(t==='medical') return '병원, 약국 앞이라 잘 알려진 위치이고 도로변에 있습니다.';
+  if(t==='large')   return '큰 건물 앞이라 위치 설명이 명확하고 차량 접근이 좋습니다.';
+  if(t==='public')  return '공공기관 앞이라 도로변 정차가 가능하고 설명이 쉽습니다.';
+  if(/대로|사거리|교차로/.test(combined)) return '큰길과 가까운 위치라 택시가 정차하기 좋습니다.';
+  if(c.dist<100 && c.roadAddr) return '현재 위치에서 가깝고 도로명 주소가 명확합니다.';
+  if(c.roadAddr) return '도로명 주소가 명확해 기사님에게 설명하기 쉽습니다.';
+  return '걸어서 이동 가능한 위치이며 인근에 정차할 수 있습니다.';
 }
 
 function makeDisplayName(c){
-  var name=c.name||'위치';
-  if(/(출구|정류장|승강장)/.test(name)) return name;
-  return name+' 앞';
+  var name=c.name||'위치';
+  if(/(출구|정류장|승강장)/.test(name)) return name;
+  return name+' 앞';
 }
 
 function pickSpread(sorted,n,minDist){
-  var picked=[];
-  for(var i=0;i<sorted.length && picked.length<n;i++){
-    var c=sorted[i];
-    var ok=true;
-    for(var j=0;j<picked.length;j++){
-      if(gd(c.lat,c.lng,picked[j].lat,picked[j].lng)<minDist){ok=false;break}
-    }
-    if(ok) picked.push(c);
-  }
-  if(picked.length<n){
-    for(var k=0;k<sorted.length && picked.length<n;k++){
-      if(picked.indexOf(sorted[k])===-1) picked.push(sorted[k]);
-    }
-  }
-  return picked;
+  var picked=[];
+  for(var i=0;i<sorted.length && picked.length<n;i++){
+    var c=sorted[i];
+    var ok=true;
+    for(var j=0;j<picked.length;j++){
+      if(gd(c.lat,c.lng,picked[j].lat,picked[j].lng)<minDist){ok=false;break}
+    }
+    if(ok) picked.push(c);
+  }
+  if(picked.length<n){
+    for(var k=0;k<sorted.length && picked.length<n;k++){
+      if(picked.indexOf(sorted[k])===-1) picked.push(sorted[k]);
+    }
+  }
+  return picked;
 }
 
-// ─────────────────────────────────────
-// TMAP 보행 경로 — 사전 검증
-// ─────────────────────────────────────
-// 후보 좌표 + N/S/E/W 15m + 대각 NE/NW/SE/SW 20m
-function generateAttempts(c){
-  var rad=c.lat*Math.PI/180;
-  var d15Lat=15/111195;
-  var d15Lng=d15Lat/Math.cos(rad);
-  // 대각 20m → 각 축 14.14m
-  var d20Lat=14.14/111195;
-  var d20Lng=d20Lat/Math.cos(rad);
-  return [
-    {lat:c.lat,        lng:c.lng       , desc:'원좌표'},
-    {lat:c.lat+d15Lat, lng:c.lng       , desc:'북 15m'},
-    {lat:c.lat-d15Lat, lng:c.lng       , desc:'남 15m'},
-    {lat:c.lat,        lng:c.lng+d15Lng, desc:'동 15m'},
-    {lat:c.lat,        lng:c.lng-d15Lng, desc:'서 15m'},
-    {lat:c.lat+d20Lat, lng:c.lng+d20Lng, desc:'북동 20m'},
-    {lat:c.lat+d20Lat, lng:c.lng-d20Lng, desc:'북서 20m'},
-    {lat:c.lat-d20Lat, lng:c.lng+d20Lng, desc:'남동 20m'},
-    {lat:c.lat-d20Lat, lng:c.lng-d20Lng, desc:'남서 20m'}
-  ];
-}
-
-// 기존 fetchTmapRoute 시그니처 변경: start/end 인자 + 거리·시간 반환
-function fetchTmapRoute(start, end, cb){
-  if(!TMAP_KEY||!start||!end){cb(null);return}
-  var body={
-    startX:String(start.lng), startY:String(start.lat),
-    endX:String(end.lng),     endY:String(end.lat),
-    startName:encodeURIComponent('현재 위치'),
-    endName:encodeURIComponent('승차 위치'),
-    reqCoordType:'WGS84GEO', resCoordType:'WGS84GEO',
-    searchOption:'30', sort:'custom'
-  };
-  fetch('https://apis.openapi.sk.com/tmap/routes/pedestrian?version=1',{
-    method:'POST',
-    headers:{'Accept':'application/json','Content-Type':'application/json','appKey':TMAP_KEY},
-    body:JSON.stringify(body)
-  }).then(function(r){
-    if(!r.ok) throw new Error('HTTP '+r.status);
-    return r.json();
-  }).then(function(data){
-    if(!data || !data.features || data.features.length===0){cb(null);return}
-    var pts=[];
-    var totalDist=0, totalTime=0;
-    data.features.forEach(function(f){
-      if(f.properties){
-        if(f.properties.totalDistance && !totalDist) totalDist=f.properties.totalDistance;
-        if(f.properties.totalTime && !totalTime) totalTime=f.properties.totalTime;
-      }
-      if(f.geometry && f.geometry.type==='LineString'){
-        f.geometry.coordinates.forEach(function(coord){
-          pts.push({lng:coord[0],lat:coord[1]});
-        });
-      }
-    });
-    if(pts.length===0){cb(null);return}
-    cb({points:pts, distance:totalDist||0, time:totalTime||0});
-  }).catch(function(){cb(null)});
-}
-
-// 한 후보에 대해 원좌표 + 8개 오프셋을 순차 시도
-function validateOneRoute(c, cb){
-  var attempts=generateAttempts(c);
-  var idx=0;
-  function tryNext(){
-    if(idx>=attempts.length){cb(null);return}
-    var att=attempts[idx++];
-    fetchTmapRoute(loc, att, function(result){
-      if(result && result.points && result.points.length>0){
-        cb({
-          navLat:att.lat,
-          navLng:att.lng,
-          routePoints:result.points,
-          routeDistance:result.distance,
-          routeTime:result.time,
-          attemptDesc:att.desc
-        });
-      }else{
-        tryNext();
-      }
-    });
-  }
-  tryNext();
-}
-
-function mergeRouteData(c, route){
-  var dist = route.routeDistance > 0 ? Math.round(route.routeDistance) : c.dist;
-  var walkSec = route.routeTime > 0 ? route.routeTime : Math.round(dist/1.12);
-  return {
-    name: makeDisplayName(c),
-    addr: c.roadAddr || c.jibunAddr || '',
-    // 내비게이션 타깃은 검증된 (오프셋이 적용된) 좌표
-    lat: route.navLat,
-    lng: route.navLng,
-    // 원래 시설 좌표는 참고용으로 보관
-    origLat: c.lat,
-    origLng: c.lng,
-    dist: dist,
-    walk: Math.max(1, Math.ceil(walkSec/60)),
-    score: c.score,
-    reason: c.reason,
-    type: c.type,
-    routePoints: route.routePoints,
-    routeDistance: route.routeDistance,
-    routeTime: route.routeTime,
-    routeAvailable: true,
-    attemptDesc: route.attemptDesc
-  };
-}
-
-// 동시성 제한 + 조기 종료가 있는 검증 러너
-function validateRoutes(candidates, callback){
-  if(!candidates || candidates.length===0){callback([]);return}
-
-  var results=[];
-  var idx=0;
-  var inFlight=0;
-  var completed=0;
-  var MAX_CONCURRENT=3;
-  var TARGET_RESULTS=5; // 5개 확보되면 조기 종료
-  var finished=false;
-  var total=candidates.length;
-
-  function finalize(){
-    if(finished) return;
-    finished=true;
-    callback(results);
-  }
-  // 안전 타임아웃 45초
-  var timer=setTimeout(finalize,45000);
-
-  function chainNext(){
-    if(finished) return;
-    if(results.length>=TARGET_RESULTS){
-      if(inFlight===0){clearTimeout(timer);finalize()}
-      return;
-    }
-    while(inFlight<MAX_CONCURRENT && idx<candidates.length && !finished){
-      (function(c){
-        inFlight++;
-        validateOneRoute(c, function(res){
-          if(finished) return;
-          inFlight--;
-          completed++;
-          if(res) results.push(mergeRouteData(c,res));
-          updateLoadMsg(
-            '보행 경로를 확인하고 있습니다',
-            '후보 '+completed+'/'+total+' 확인 · '+results.length+'개 확보'
-          );
-          chainNext();
-        });
-      })(candidates[idx++]);
-    }
-    if(idx>=candidates.length && inFlight===0){
-      clearTimeout(timer);
-      finalize();
-    }
-  }
-  chainNext();
-}
-
-// ─────────────────────────────────────
-// 추천 흐름 메인
-// ─────────────────────────────────────
 function sP(){
-  if(done) return;
-  done=true;
-  triedKeys={};
-  validatedAll=[];
-  currentRadius=500;
-  startSearchPhase(500);
+  if(done) return;
+  done=true;
+  var ps=new kakao.maps.services.Places();
+  var collected=[];
+  var pending=KW_GROUPS.length;
+  KW_GROUPS.forEach(function(g){
+    searchOneKeyword(ps,g,500,function(results){
+      collected=collected.concat(results);
+      pending--;
+      if(pending===0) finalizeRecommendations(collected,false);
+    });
+  });
 }
 
-function startSearchPhase(radius){
-  currentRadius=radius;
-  if(radius===500){
-    updateLoadMsg('주변 승차 위치를 찾고 있습니다','후보를 수집하고 있어요');
-  }else{
-    updateLoadMsg('검색 범위를 '+radius+'미터로 넓히고 있습니다','조금만 더 기다려 주세요');
-  }
-  searchKakaoAtRadius(radius, function(found){
-    handleSearchResults(found, radius);
-  });
+function finalizeRecommendations(collected,isExpanded){
+  var unique=dedupe(collected);
+  if(unique.length<5 && !isExpanded){expandSearch(collected);return}
+  if(unique.length===0){fbGeo();return}
+
+  unique.forEach(scoreCandidate);
+  unique.sort(function(a,b){
+    if(b.score!==a.score) return b.score-a.score;
+    return a.dist-b.dist;
+  });
+  var top=pickSpread(unique,3,25);
+  if(top.length===0){fbGeo();return}
+
+  places=top.map(function(c){
+    return {
+      name:makeDisplayName(c),
+      dist:c.dist,
+      walk:Math.max(1,Math.ceil(c.dist/67)),
+      lat:c.lat, lng:c.lng,
+      addr:c.roadAddr||c.jibunAddr||'',
+      score:c.score,
+      reason:c.reason
+    };
+  });
+  rC();
+  setTimeout(function(){go('rec')},400);
 }
 
-function handleSearchResults(found, radius){
-  // 점수 매기기 + 이미 시도한 후보 제외
-  var fresh=[];
-  found.forEach(function(c){
-    var k=candidateKey(c);
-    if(triedKeys[k]) return;
-    scoreCandidate(c);
-    fresh.push(c);
-  });
-
-  fresh.sort(function(a,b){
-    if(b.score!==a.score) return b.score-a.score;
-    return a.dist-b.dist;
-  });
-
-  // 점수 상위 10개를 검증 대상으로
-  var toValidate=fresh.slice(0,10);
-  toValidate.forEach(function(c){ triedKeys[candidateKey(c)]=true });
-
-  if(toValidate.length===0){
-    // 새 후보 없음 → 확장 또는 종료
-    if(radius<700){ startSearchPhase(700); return; }
-    if(radius<900){ startSearchPhase(900); return; }
-    finalizeOrFail();
-    return;
-  }
-
-  updateLoadMsg('보행 경로를 확인하고 있습니다','후보별로 TMAP 경로 가능성을 검사합니다');
-  validateRoutes(toValidate, function(validated){
-    validatedAll=validatedAll.concat(validated);
-
-    if(validatedAll.length>=3){
-      finalizePlaces();
-      return;
-    }
-    // 부족 → 반경 확장
-    if(radius<700){ startSearchPhase(700); return; }
-    if(radius<900){ startSearchPhase(900); return; }
-    finalizeOrFail();
-  });
+function expandSearch(existing){
+  var ps=new kakao.maps.services.Places();
+  var more=[];
+  var pending=KW_GROUPS.length;
+  KW_GROUPS.forEach(function(g){
+    searchOneKeyword(ps,g,700,function(r){
+      more=more.concat(r);
+      pending--;
+      if(pending===0) finalizeRecommendations(existing.concat(more),true);
+    });
+  });
 }
 
-function finalizeOrFail(){
-  if(validatedAll.length===0){
-    showNoRoutesError(false);
-  }else{
-    finalizePlaces();
-  }
+// ─────────────────────────────────────
+// Fallback (Geocoder 기반)
+// ─────────────────────────────────────
+var FB_REASON='정확한 주변 장소 검색이 어려워 현재 도로명 주소 기준으로 안내합니다.';
+
+function fbGeo(){
+  if(!kok){fb();return}
+  var gc=new kakao.maps.services.Geocoder();
+  gc.coord2Address(loc.lng,loc.lat,function(r,st){
+    var roadAddr='', baseName='현재 위치';
+    if(st===kakao.maps.services.Status.OK && r[0]){
+      roadAddr=r[0].road_address?r[0].road_address.address_name:(r[0].address?r[0].address.address_name:'');
+      baseName=roadAddr||(r[0].address?r[0].address.address_name:'현재 위치');
+    }
+    places=[
+      {name:baseName+' 앞',         dist:10, walk:1, lat:loc.lat,           lng:loc.lng,           addr:baseName, score:0, reason:FB_REASON},
+      {name:baseName+' 도로변',     dist:30, walk:1, lat:loc.lat+0.0003,    lng:loc.lng,           addr:baseName, score:0, reason:FB_REASON},
+      {name:baseName+' 사거리 방면', dist:60, walk:2, lat:loc.lat,          lng:loc.lng+0.0005,    addr:baseName, score:0, reason:FB_REASON}
+    ];
+    rC();setTimeout(function(){go('rec')},400);
+  });
 }
 
-function finalizePlaces(){
-  validatedAll.sort(function(a,b){
-    if(b.score!==a.score) return b.score-a.score;
-    return a.dist-b.dist;
-  });
-
-  // 위치 분산 (25m) — 너무 가까운 후보는 한 곳만 유지
-  var top=pickSpread(validatedAll,3,25);
-  if(top.length===0){
-    showNoRoutesError(false);
-    return;
-  }
-  places=top;
-  rC();
-  setTimeout(function(){go('rec')},400);
-}
-
-function showNoRoutesError(isSdkError){
-  done=true;
-  places=[];
-  rC(true,isSdkError);
-  setTimeout(function(){go('rec')},400);
+function fb(){
+  done=true;
+  var r='정확한 주변 장소 검색이 어려워 현재 위치 기준으로 안내합니다.';
+  places=[
+    {name:'현재 위치 근처',       dist:10, walk:1, lat:loc.lat,         lng:loc.lng,         addr:'현재 위치', score:0, reason:r},
+    {name:'도로변 30미터 지점',   dist:30, walk:1, lat:loc.lat+0.0003,  lng:loc.lng,         addr:'부근',      score:0, reason:r},
+    {name:'큰 도로 교차로',       dist:70, walk:2, lat:loc.lat+0.0005,  lng:loc.lng+0.0003,  addr:'부근',      score:0, reason:r}
+  ];
+  rC();setTimeout(function(){go('rec')},400);
 }
 
 // ─────────────────────────────────────
 // 추천 카드 렌더링
-// reason은 시각적으로는 표시하지 않고 aria-label에만 포함
+// reason 은 시각적으로는 표시하지 않음 (aria-label 에만 포함)
 // ─────────────────────────────────────
-function rC(isError,isSdkError){
-  var el=$('#pl');
-  var sub=$('#rec-sub');
-  var btn=$('#b-sel');
-  if(!el) return;
-  el.innerHTML='';
-  si=0;
+function rC(){
+  var el=$('#pl');
+  if(!el) return;
+  el.innerHTML='';
+  si=0;
 
-  // ── 에러 상태 (보행 경로가 확인된 후보가 없음)
-  if(isError || places.length===0){
-    if(sub){
-      sub.textContent = isSdkError
-        ? '지도 서비스를 불러올 수 없어 추천을 준비하지 못했습니다.'
-        : '현재 위치 주변에서 보행 경로가 확인된 승차 위치를 찾지 못했습니다.';
-    }
-    var msg=document.createElement('div');
-    msg.setAttribute('role','alert');
-    msg.className='empty-msg';
-    msg.innerHTML = isSdkError
-      ? '<strong>지도 서비스 오류</strong>지도 서비스를 불러올 수 없어 승차 위치를 추천할 수 없습니다. 인터넷 연결을 확인하고 다시 시도해주세요.'
-      : '<strong>추천할 수 있는 승차 위치가 없습니다</strong>현재 위치 주변에서 보행 경로가 확인된 승차 위치를 찾지 못했습니다. 잠시 후 다시 시도하거나, 도로변으로 조금 이동한 뒤 다시 시도해주세요.';
-    el.appendChild(msg);
+  $('#rec-sub').textContent='정차 가능한 승차 위치 '+places.length+'곳을 찾았습니다. 위 아래로 이동하여 선택하세요.';
 
-    if(btn){
-      btn.textContent='다시 시도하기';
-      btn.disabled=false;
-      btn.onclick=function(){
-        // 소프트 리셋
-        done=false;
-        triedKeys={};
-        validatedAll=[];
-        places=[];
-        currentRadius=500;
-        go('load');
-        updateLoadMsg(loc?'주변 승차 위치를 다시 찾고 있습니다':'위치를 다시 찾고 있습니다','잠시만 기다려 주세요');
-        if(loc && kok) sP();
-        else if(loc && !kok) oLoc();
-        else iGPS();
-      };
-    }
-    return;
-  }
+  places.forEach(function(p,i){
+    var c=document.createElement('div');
+    c.className='cd'+(i===0?' sel':'');
+    c.setAttribute('role','radio');
+    c.setAttribute('tabindex',i===0?'0':'-1');
+    c.setAttribute('aria-checked',i===0?'true':'false');
 
-  // ── 정상 상태
-  if(sub){
-    sub.textContent = '보행 경로가 확인된 승차 위치 '+places.length+'곳을 찾았습니다. 위 아래로 이동하여 선택하세요.';
-  }
-  if(btn){
-    btn.textContent='이 위치 선택하기';
-    btn.disabled=false;
-    btn.onclick=function(){
-      target=places[si]||null;
-      go('dir');
-    };
-  }
+    // 스크린리더 전용 통합 라벨 (reason 포함)
+    var ariaLabel=(i+1)+'번 추천. '+p.name+'. 거리 '+p.dist+'미터. 도보 '+p.walk+'분. '+(p.reason||'');
+    c.setAttribute('aria-label',ariaLabel);
 
-  places.forEach(function(p,i){
-    var c=document.createElement('div');
-    c.className='cd'+(i===0?' sel':'');
-    c.setAttribute('role','radio');
-    c.setAttribute('tabindex',i===0?'0':'-1');
-    c.setAttribute('aria-checked',i===0?'true':'false');
+    // 화면에는 reason 미표시
+    c.innerHTML=
+      '<div class="cn" aria-hidden="true">'+(i+1)+'</div>'+
+      '<div class="c-body">'+
+        '<div class="cm">'+escHtml(p.name)+'</div>'+
+        '<div class="ci">'+p.dist+'m · <span class="wt">도보 '+p.walk+'분</span></div>'+
+      '</div>';
 
-    // 스크린리더 전용 통합 라벨 — "보행 경로 확인됨" 명시
-    var ariaLabel=
-      (i+1)+'번 추천. '+p.name+'. 보행 경로 확인됨. '+
-      '거리 '+p.dist+'미터. 도보 약 '+p.walk+'분. '+(p.reason||'');
-    c.setAttribute('aria-label',ariaLabel);
-
-    // 화면에는 reason 미표시. 시각 표시용 작은 "경로 확인됨" 뱃지(aria-hidden)
-    c.innerHTML=
-      '<div class="cn" aria-hidden="true">'+(i+1)+'</div>'+
-      '<div class="c-body">'+
-        '<div class="cm">'+escHtml(p.name)+'</div>'+
-        '<div class="ci">'+p.dist+'m · <span class="wt">도보 '+p.walk+'분</span></div>'+
-        '<div class="vchk" aria-hidden="true">'+
-          '<svg viewBox="0 0 14 14" fill="none" stroke="#34C759" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7.5l3.2 3.2L12 4"/></svg>'+
-          '보행 경로 확인됨'+
-        '</div>'+
-      '</div>';
-
-    c.addEventListener('click',function(){selectCard(i)});
-    c.addEventListener('keydown',function(e){
-      if(e.key==='Enter'||e.key===' '){
-        e.preventDefault();
-        selectCard(i);
-      }else if(e.key==='ArrowDown'||e.key==='ArrowRight'){
-        e.preventDefault();
-        var ni=(i+1)%places.length;
-        selectCard(ni);
-        var nc=$$('#pl .cd')[ni]; if(nc) nc.focus();
-      }else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){
-        e.preventDefault();
-        var ni=(i-1+places.length)%places.length;
-        selectCard(ni);
-        var nc=$$('#pl .cd')[ni]; if(nc) nc.focus();
-      }
-    });
-    el.appendChild(c);
-  });
+    c.addEventListener('click',function(){selectCard(i)});
+    c.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){
+        e.preventDefault();
+        selectCard(i);
+      }else if(e.key==='ArrowDown'||e.key==='ArrowRight'){
+        e.preventDefault();
+        var ni=(i+1)%places.length;
+        selectCard(ni);
+        var nc=$$('#pl .cd')[ni]; if(nc) nc.focus();
+      }else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){
+        e.preventDefault();
+        var ni=(i-1+places.length)%places.length;
+        selectCard(ni);
+        var nc=$$('#pl .cd')[ni]; if(nc) nc.focus();
+      }
+    });
+    el.appendChild(c);
+  });
 }
 
 function selectCard(i){
-  si=i;
-  $$('#pl .cd').forEach(function(c,j){
-    if(j===i){
-      c.classList.add('sel');
-      c.setAttribute('aria-checked','true');
-      c.setAttribute('tabindex','0');
-    }else{
-      c.classList.remove('sel');
-      c.setAttribute('aria-checked','false');
-      c.setAttribute('tabindex','-1');
-    }
-  });
+  si=i;
+  $$('#pl .cd').forEach(function(c,j){
+    if(j===i){
+      c.classList.add('sel');
+      c.setAttribute('aria-checked','true');
+      c.setAttribute('tabindex','0');
+    }else{
+      c.classList.remove('sel');
+      c.setAttribute('aria-checked','false');
+      c.setAttribute('tabindex','-1');
+    }
+  });
+}
+
+// ─────────────────────────────────────
+// TMAP 보행자 경로
+// ─────────────────────────────────────
+function fetchTmapRoute(cb){
+  if(!TMAP_KEY||!loc||!target){cb(null);return}
+  var body={
+    startX:String(loc.lng), startY:String(loc.lat),
+    endX:String(target.lng), endY:String(target.lat),
+    startName:encodeURIComponent('현재 위치'),
+    endName:encodeURIComponent(target.name||'승차 위치'),
+    reqCoordType:'WGS84GEO', resCoordType:'WGS84GEO',
+    searchOption:'30', sort:'custom'
+  };
+  fetch('https://apis.openapi.sk.com/tmap/routes/pedestrian?version=1',{
+    method:'POST',
+    headers:{'Accept':'application/json','Content-Type':'application/json','appKey':TMAP_KEY},
+    body:JSON.stringify(body)
+  }).then(function(r){return r.json()}).then(function(data){
+    if(!data.features||data.features.length===0){cb(null);return}
+    var pts=[];
+    data.features.forEach(function(f){
+      if(f.geometry.type==='LineString'){
+        f.geometry.coordinates.forEach(function(c){pts.push({lng:c[0],lat:c[1]})});
+      }
+    });
+    cb(pts.length>0?pts:null);
+  }).catch(function(){cb(null)});
 }
 
 // ─────────────────────────────────────
 // 길안내 (s-dir)
-// 사전 검증된 routePoints를 즉시 사용 — TMAP 재요청 없음
+// 보행 경로(TMAP)가 확보된 경우에만 안내 시작
+// 직선거리 fallback 절대 사용하지 않음 (시각장애인 안전)
 // ─────────────────────────────────────
 function updateDistDisplay(d){
-  var el=$('#dds');
-  if(!el) return;
-  el.textContent=d+'m';
-  el.setAttribute('aria-label','남은 거리 약 '+d+'미터');
+  var el=$('#dds');
+  if(!el) return;
+  el.textContent=d+'m';
+  el.setAttribute('aria-label','남은 거리 약 '+d+'미터');
 }
 
 function distBucket(d){
-  if(d<=30)  return 'arrival';
-  if(d<=50)  return 'b50';
-  if(d<=100) return 'b100';
-  if(d<=200) return 'b200';
-  return 'far';
+  if(d<=30)  return 'arrival';
+  if(d<=50)  return 'b50';
+  if(d<=100) return 'b100';
+  if(d<=200) return 'b200';
+  return 'far';
 }
 var BUCKET_ORDER={arrival:0,b50:1,b100:2,b200:3,far:4};
 
 function announceCrossing(b){
-  if(b==='arrival') setAlert('목적지에 거의 도착했습니다.');
-  else if(b==='b50')  setAlert('약 50미터 남았습니다.');
-  else if(b==='b100') setAlert('약 100미터 남았습니다.');
-  else if(b==='b200') setAlert('약 200미터 남았습니다.');
+  if(b==='arrival') setAlert('목적지에 거의 도착했습니다.');
+  else if(b==='b50')  setAlert('약 50미터 남았습니다.');
+  else if(b==='b100') setAlert('약 100미터 남았습니다.');
+  else if(b==='b200') setAlert('약 200미터 남았습니다.');
 }
 
 function iDir(){
-  var t=target||(places[si]?places[si]:null);
-  if(!t){
-    setStatusForce('승차 위치 정보가 없습니다. 추천 화면으로 돌아갑니다.');
-    setAlert('승차 위치 정보가 없습니다. 추천 화면으로 돌아갑니다.');
-    setTimeout(function(){go('rec')},2000);
-    return;
-  }
-  target=t;
+  var t=target||(places[si]?places[si]:null);
+  if(!t) return;
+  target=t;
 
-  // 사전 검증된 후보만 추천에 들어가므로 routePoints는 항상 존재해야 함
-  // 안전망: 없으면 안내 시작 거부 (직선거리 fallback 없음)
-  if(!t.routePoints || t.routePoints.length===0){
-    routeError('이 위치의 보행 경로 정보가 없어 안내를 시작할 수 없습니다.');
-    return;
-  }
+  $('#dht').textContent='승차 위치로 이동';
+  $('#dlc').textContent='목적지: '+(t.name||'')+(t.addr?(' · '+t.addr):'');
 
-  $('#dht').textContent='승차 위치로 이동';
-  $('#dlc').textContent='목적지: '+(t.name||'')+(t.addr?(' · '+t.addr):'');
+  var initDist=gd(loc.lat,loc.lng,t.lat,t.lng);
+  updateDistDisplay(initDist);
 
-  // 검증된 경로 점들을 그대로 사용
-  routePoints=t.routePoints;
+  // 상태 초기화
+  routePoints=[];
+  offRouteStart=0;
+  lastStatusText='';
+  lastStatusTime=0;
+  minBucketReached=distBucket(initDist);
+  arrivalAnnounced=false;
+  clearRouteErrorTimer();
 
-  var initDist=gd(loc.lat,loc.lng,t.lat,t.lng);
-  updateDistDisplay(initDist);
+  setStatusForce('보행 경로를 확인하고 있습니다. 잠시만 기다려 주세요.');
+  setVib('경로 탐색 중',false);
+  stopWatch();
 
-  // 상태 초기화
-  offRouteStart=0;
-  lastStatusText='';
-  lastStatusTime=0;
-  minBucketReached=distBucket(initDist);
-  arrivalAnnounced=false;
-  clearRouteErrorTimer();
-
-  setStatusForce('경로 안내를 시작합니다. 선택한 승차 위치로 이동하세요.');
-  setVib('경로 따라 이동 중',false);
-  stopWatch();
-
-  // 신선한 GPS 위치 잠깐 갱신 후 watch 시작
-  navigator.geolocation.getCurrentPosition(function(p){
-    loc={lat:p.coords.latitude,lng:p.coords.longitude};
-    startWatch();
-  },function(){
-    // GPS 즉시 응답이 없어도 사전 검증된 경로가 있으니 watch 시작
-    startWatch();
-  },{timeout:5000,enableHighAccuracy:true});
+  navigator.geolocation.getCurrentPosition(function(p){
+    loc={lat:p.coords.latitude,lng:p.coords.longitude};
+    fetchTmapRoute(function(pts){
+      if(pts && pts.length>0){
+        routePoints=pts;
+        setStatusForce('경로 안내를 시작합니다. 선택한 승차 위치로 이동하세요.');
+        setVib('경로 따라 이동 중',false);
+        startWatch();
+      }else{
+        // 보행 경로가 없으면 절대 안내를 시작하지 않음
+        routeError('이 위치까지의 정확한 보행 경로를 확인할 수 없습니다. 안전을 위해 다른 승차 위치를 선택해주세요.');
+      }
+    });
+  },function(){
+    // GPS 자체가 실패해도 안내 시작 금지
+    routeError('현재 위치를 정확히 확인할 수 없습니다. 안전을 위해 잠시 후 다시 시도해주세요.');
+  },{timeout:5000,enableHighAccuracy:true});
 }
 
 function routeError(msg){
-  stopWatch();
-  setStatusForce(msg);
-  setAlert(msg);
-  setVib('안내를 시작할 수 없음',true);
-  vibrateSafe([400,150,400]);
-  clearRouteErrorTimer();
-  routeErrorTimer=setTimeout(function(){
-    routeErrorTimer=null;
-    target=null;
-    setAlert('추천 장소 화면으로 돌아갑니다. 다른 승차 위치를 선택해주세요.');
-    setTimeout(function(){go('rec')},400);
-  },5500);
+  stopWatch();
+  setStatusForce(msg);
+  setAlert(msg);
+  setVib('안내를 시작할 수 없음',true);
+  vibrateSafe([400,150,400]);
+  // 사용자가 메시지를 듣도록 충분히 기다린 뒤 추천 화면으로 자동 복귀
+  clearRouteErrorTimer();
+  routeErrorTimer=setTimeout(function(){
+    routeErrorTimer=null;
+    target=null;
+    setAlert('추천 장소 화면으로 돌아갑니다. 다른 승차 위치를 선택해주세요.');
+    setTimeout(function(){go('rec')},400);
+  },5500);
 }
 
 function startWatch(){
-  stopWatch();
-  watchId=navigator.geolocation.watchPosition(function(p){
-    var now={lat:p.coords.latitude,lng:p.coords.longitude};
-    var acc=p.coords.accuracy||999;
-    loc=now;
-    var distToTarget=gd(now.lat,now.lng,target.lat,target.lng);
-    updateDistDisplay(distToTarget);
+  stopWatch();
+  watchId=navigator.geolocation.watchPosition(function(p){
+    var now={lat:p.coords.latitude,lng:p.coords.longitude};
+    var acc=p.coords.accuracy||999;
+    loc=now;
+    var distToTarget=gd(now.lat,now.lng,target.lat,target.lng);
+    updateDistDisplay(distToTarget);
 
-    var nb=distBucket(distToTarget);
-    if(BUCKET_ORDER[nb]<BUCKET_ORDER[minBucketReached]){
-      announceCrossing(nb);
-      minBucketReached=nb;
-    }
+    var nb=distBucket(distToTarget);
+    if(BUCKET_ORDER[nb]<BUCKET_ORDER[minBucketReached]){
+      announceCrossing(nb);
+      minBucketReached=nb;
+    }
 
-    if(distToTarget<=15 && acc<=35 && !arrivalAnnounced){
-      arrivalAnnounced=true;
-      handleArrival();
-      return;
-    }
+    if(distToTarget<=15 && acc<=35 && !arrivalAnnounced){
+      arrivalAnnounced=true;
+      handleArrival();
+      return;
+    }
 
-    if(acc>35){
-      setStatus('위치 정확도가 낮습니다. 잠시 멈춰서 위치를 다시 확인해주세요.');
-      setVib('위치 정확도 낮음',true);
-      return;
-    }
+    if(acc>35){
+      setStatus('위치 정확도가 낮습니다. 잠시 멈춰서 위치를 다시 확인해주세요.');
+      setVib('위치 정확도 낮음',true);
+      return;
+    }
 
-    if(distToTarget<=30){
-      setStatus('목적지에 거의 도착했습니다.');
-      setVib('도착 근처',false);
-      return;
-    }
+    if(distToTarget<=30){
+      setStatus('목적지에 거의 도착했습니다.');
+      setVib('도착 근처',false);
+      return;
+    }
 
-    // 사전 검증된 경로 점 기반 안내
-    var closest=findClosest(now);
-    if(closest.dist>25){
-      if(offRouteStart===0) offRouteStart=Date.now();
-      var offSec=(Date.now()-offRouteStart)/1000;
-      if(offSec>30){
-        setStatus('경로에서 벗어났을 수 있습니다. 방향을 다시 확인해주세요.');
-        setVib('경로 이탈 — 방향 확인 필요',true);
-        throttledVib([400,120,400,120,400]);
-      }else if(offSec>12){
-        setStatus('경로에서 벗어났을 수 있습니다.');
-        setVib('경로 이탈 가능성',true);
-      }
-    }else{
-      offRouteStart=0;
-      setStatus('경로를 따라 이동 중입니다.');
-      setVib('방향 맞음',false);
-      throttledVib([120]);
-    }
-  },function(){
-    setStatus('위치 정확도가 낮습니다. GPS 신호를 확인해주세요.');
-    setVib('GPS 신호 약함',true);
-  },{enableHighAccuracy:true,maximumAge:2000,timeout:10000});
+    // 보행 경로 기반 안내 (TMAP 경로가 있을 때만 도달함)
+    var closest=findClosest(now);
+    if(closest.dist>25){
+      if(offRouteStart===0) offRouteStart=Date.now();
+      var offSec=(Date.now()-offRouteStart)/1000;
+      if(offSec>30){
+        setStatus('경로에서 벗어났을 수 있습니다. 방향을 다시 확인해주세요.');
+        setVib('경로 이탈 — 방향 확인 필요',true);
+        throttledVib([400,120,400,120,400]);
+      }else if(offSec>12){
+        setStatus('경로에서 벗어났을 수 있습니다.');
+        setVib('경로 이탈 가능성',true);
+      }
+    }else{
+      offRouteStart=0;
+      setStatus('경로를 따라 이동 중입니다.');
+      setVib('방향 맞음',false);
+      throttledVib([120]);
+    }
+  },function(){
+    setStatus('위치 정확도가 낮습니다. GPS 신호를 확인해주세요.');
+    setVib('GPS 신호 약함',true);
+  },{enableHighAccuracy:true,maximumAge:2000,timeout:10000});
 }
 
 function findClosest(pos){
-  var minD=Infinity,minIdx=0;
-  routePoints.forEach(function(rp,i){
-    var d=gd(pos.lat,pos.lng,rp.lat,rp.lng);
-    if(d<minD){minD=d;minIdx=i}
-  });
-  return{dist:minD,idx:minIdx};
+  var minD=Infinity,minIdx=0;
+  routePoints.forEach(function(rp,i){
+    var d=gd(pos.lat,pos.lng,rp.lat,rp.lng);
+    if(d<minD){minD=d;minIdx=i}
+  });
+  return{dist:minD,idx:minIdx};
 }
 
 function handleArrival(){
-  stopWatch();
-  clearRouteErrorTimer();
-  vibrateSafe([150,80,150,80,200]);
-  if(target) $('#a-name').textContent=target.name||'승차 위치';
-  setAlert('택시 승차 위치에 도착했습니다.');
-  setTimeout(function(){go('arr')},700);
+  stopWatch();
+  clearRouteErrorTimer();
+  vibrateSafe([150,80,150,80,200]);
+  if(target) $('#a-name').textContent=target.name||'승차 위치';
+  setAlert('택시 승차 위치에 도착했습니다.');
+  setTimeout(function(){go('arr')},700);
 }
 
 // ─────────────────────────────────────
 // 이벤트 바인딩
-// b-sel 핸들러는 rC()에서 모드(정상/에러)에 따라 설정됨
 // ─────────────────────────────────────
 function bind(){
-  $('#b-db').onclick=function(){
-    stopWatch();
-    clearRouteErrorTimer();
-    go('rec');
-  };
-  $('#b-end').onclick=function(){
-    if(confirm('안내를 종료하고 승차 위치 선택으로 돌아갈까요?')){
-      stopWatch();
-      clearRouteErrorTimer();
-      target=null;
-      go('rec');
-    }
-  };
+  $('#b-sel').onclick=function(){
+    target=places[si]||null;
+    go('dir');
+  };
+  $('#b-db').onclick=function(){
+    stopWatch();
+    clearRouteErrorTimer();
+    go('rec');
+  };
+  $('#b-end').onclick=function(){
+    if(confirm('안내를 종료하고 승차 위치 선택으로 돌아갈까요?')){
+      stopWatch();
+      clearRouteErrorTimer();
+      target=null;
+      go('rec');
+    }
+  };
 }
 
 function init(){
-  bind();
-  go('load');
-  lK();
-  iGPS();
+  bind();
+  go('load');
+  lK();
+  iGPS();
 }
 
 document.readyState==='loading'
-  ? document.addEventListener('DOMContentLoaded',init)
-  : init();
+  ? document.addEventListener('DOMContentLoaded',init)
+  : init();
 
 })();
 </script>
